@@ -73,7 +73,7 @@ Komunikaty wysłane, zanim aplikacja zaczęła nasłuchiwać drukarki, nie są p
 #### Aktualizacje z GitHuba
 Aplikacja sprawdza wydania (Releases) wskazanego publicznego repozytorium: przy starcie (najwyżej raz na 12 godzin) i na żądanie z menu ⋮ → Aktualizacje. Po wybraniu „Aktualizuj” pobiera APK i otwiera instalator Androida. Android zawsze prosi o potwierdzenie instalacji, a przy pierwszej aktualizacji trzeba też raz zezwolić aplikacji na instalowanie z tego źródła.
 
-Repozytorium wpisuje się w Aktualizacje → „Zmień repozytorium” w formie `login/nazwa` (adres tego repozytorium na GitHubie: `TWÓJ_LOGIN/X4Remote`).
+Repozytorium wpisuje się w Aktualizacje → „Zmień repozytorium” w formie `login/nazwa` (adres tego repozytorium na GitHubie: `xxsxx76/X4Remote`).
 
 ### Instalacja
 1. Pobierz plik `.apk` z najnowszego wydania (zakładka **Releases** po prawej stronie tego repozytorium).
@@ -176,7 +176,7 @@ Messages sent before the app started listening to the printer are not shown.
 #### Updates from GitHub
 The app checks the releases of a given public repository: at startup (at most once every 12 hours) and on demand from menu ⋮ → Updates. After you choose "Update" it downloads the APK and opens the Android installer. Android always asks you to confirm the installation, and the first time you also need to allow the app to install from this source once.
 
-Enter the repository in Updates → "Change repository" as `username/name` (the address of this repository on GitHub: `YOUR_USERNAME/X4Remote`).
+Enter the repository in Updates → "Change repository" as `username/name` (the address of this repository on GitHub: `xxsxx76/X4Remote`).
 
 ### Installation
 1. Download the `.apk` file from the latest release (the **Releases** section on the right side of this repository).
