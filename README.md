@@ -17,9 +17,11 @@ Każda drukarka ma swoją kartę wybieraną zakładkami u góry (są też zakła
 - stan: drukuje, pauza, zakończony, anulowany, błąd Klippera, bezczynny, offline,
 - **PAUZA / WZNÓW** i **STOP** (z potwierdzeniem) nad kamerą,
 - podgląd kamery na żywo (dotknięcie otwiera pełny ekran), który można wyłączyć osobno dla każdej drukarki,
+- przycisk **Światło** (przełącza światło makrem `GANTRY_LIGHT_SWITCH`; gdy go nie ma, a są `GANTRY_LIGHT_ON/OFF`, pyta, czy włączyć czy wyłączyć) i przycisk **MAKRA**,
 - nazwę pliku, procent i pasek postępu (jak „File position (relative)” w Mainsail),
 - **numer warstwy** w osobnej linii („Warstwa: 57/230”): z danych slicera, a gdy ich nie ma, wyliczony z metadanych pliku (`layer_count`, wysokość warstwy) i aktualnej wysokości Z; zaczyna liczyć dopiero, gdy drukarka zaczęła wytłaczać,
 - w następnej linii pozostały czas i godzina zakończenia („Pozostało: 2h 10min · koniec ok. 22:40”),
+- miniaturę modelu (jeśli slicer zapisał ją w pliku G-code),
 - temperatury dyszy i stołu,
 - prędkość, przepływ i wentylator jako przyciski „− wartość +”: plus i minus zmieniają o 5%, dotknięcie wartości pozwala wpisać liczbę, a okrągła strzałka przy prędkości i przepływie przywraca 100%.
 
@@ -29,10 +31,11 @@ Cztery przyciski: **TEMP.**, **RUCH**, **FILAMENT**, **PLIKI**.
 - **TEMP.** – tabela jak w Mainsail: dysza, stół, HOST i MCU (stan z mocą grzania, temperatura bieżąca i edytowalna docelowa), edytowalne szybkie nagrzewanie (presety) i wykres temperatur. Limity: dysza 300°C, stół 120°C.
 - **RUCH** – okrągłe kółko sterowania osiami X/Y z przyciskiem HOME pośrodku, małe przyciski Z+/Z−, kamera z własnym przełącznikiem, a na dole korekta **Z offset**.
 - **FILAMENT** – ładowanie i wyjmowanie filamentu: wybór kierunku, długości i prędkości oraz temperatury (pole z bieżącą wartością i przyciski PLA / PETG / ABS / TPU, edytowalne długim przytrzymaniem). Aplikacja nie pozwala ruszać zimną dyszą. Przycisk **Szybkie wycofanie** (parametry edytowalne długim przytrzymaniem) działa bez potwierdzenia, także podczas pauzy, ale nie w trakcie druku.
-- **PLIKI** – pliki G-code i historia wydruków z wyszukiwaniem oraz ponownym uruchomieniem wydruku.
+- **PLIKI** – pliki G-code z miniaturami modeli i historia wydruków z wyszukiwaniem oraz ponownym uruchomieniem wydruku.
+- **MAKRA** (przycisk na karcie drukarki, obok światła) – podgląd kamery z własnym przełącznikiem i przyciski wybranych makr Klippera. „Wybierz makra” otwiera listę wszystkich makr drukarki z wyszukiwarką; wybór zapamiętuje się osobno dla każdej drukarki. Makra zaczynające się od `_` są ukryte. Przed uruchomieniem aplikacja domyślnie pyta o potwierdzenie (można to wyłączyć w oknie wyboru).
 
 #### Menu ⋮
-Konsola drukarki, Mainsail w aplikacji, przełączanie podglądu kamer, lista drukarek, **Aktualizacje**, **Język / Language** i WYJŚCIE.
+Konsola drukarki (ostatnie polecenia jako przyciski; długie przytrzymanie usuwa je z listy), panel WWW drukarki (Mainsail lub Fluidd, w aplikacji), lista drukarek, **Aktualizacje**, **Język / Language** i WYJŚCIE.
 
 #### Język
 Aplikacja jest po polsku i po angielsku. Domyślnie używa języka telefonu (polski albo angielski), a w menu ⋮ → „Język / Language” można wybrać go ręcznie. Teksty komunikatów z drukarki i Klippera pozostają w oryginale.
@@ -73,7 +76,7 @@ Komunikaty wysłane, zanim aplikacja zaczęła nasłuchiwać drukarki, nie są p
 #### Aktualizacje z GitHuba
 Aplikacja sprawdza wydania (Releases) wskazanego publicznego repozytorium: przy starcie (najwyżej raz na 12 godzin) i na żądanie z menu ⋮ → Aktualizacje. Po wybraniu „Aktualizuj” pobiera APK i otwiera instalator Androida. Android zawsze prosi o potwierdzenie instalacji, a przy pierwszej aktualizacji trzeba też raz zezwolić aplikacji na instalowanie z tego źródła.
 
-Repozytorium wpisuje się w Aktualizacje → „Zmień repozytorium” w formie `login/nazwa` (adres tego repozytorium na GitHubie: `xxsxx76/X4Remote`).
+Aplikacja ma domyślnie ustawione to repozytorium (`xxsxx76/X4Remote`), więc nic nie trzeba wpisywać. Można je zmienić w menu ⋮ → Aktualizacje → „Zmień repozytorium” (format `login/nazwa`).
 
 ### Instalacja
 1. Pobierz plik `.apk` z najnowszego wydania (zakładka **Releases** po prawej stronie tego repozytorium).
@@ -84,7 +87,7 @@ Kod źródłowy nie jest publikowany; to repozytorium zawiera tylko gotową apli
 
 ### Wymagania
 - Android 8.0 (API 26) lub nowszy.
-- Drukarki z Klipperem, Moonrakerem i Mainsail.
+- Drukarki z Klipperem i Moonrakerem (panel WWW: Mainsail lub Fluidd).
 - Do pracy zdalnej: Tailscale zainstalowany i zalogowany na telefonie, drukarki w tej samej sieci Tailscale.
 - Moonraker musi przyjmować polecenia od telefonu (`trusted_clients` w `moonraker.conf`).
 - Sterowanie światłem i innymi funkcjami zależy od makr w konfiguracji drukarki (np. `GANTRY_LIGHT_ON/OFF/SWITCH`).
@@ -120,9 +123,11 @@ Each printer has its own card, selected with the tabs at the top (there are also
 - state: printing, paused, complete, cancelled, Klipper error, idle, offline,
 - **PAUSE / RESUME** and **STOP** (with confirmation) above the camera,
 - a live camera view (tap to open full screen) that can be switched off for each printer separately,
+- a **Light** button (toggles the light with the `GANTRY_LIGHT_SWITCH` macro; if it is missing but `GANTRY_LIGHT_ON/OFF` exist, it asks whether to turn it on or off) and a **MACROS** button,
 - file name, percentage and a progress bar (like "File position (relative)" in Mainsail),
 - the **layer number** on its own line ("Layer: 57/230"): taken from the slicer data, or, when it is missing, calculated from the file metadata (`layer_count`, layer height) and the current Z height; counting starts only when the printer has begun extruding,
 - on the next line the remaining time and the finish time ("Remaining: 2h 10min · ends ~22:40"),
+- a thumbnail of the model (if the slicer stored one in the G-code file),
 - nozzle and bed temperatures,
 - speed, flow and fan as "− value +" buttons: plus and minus change the value by 5%, tapping the value lets you type a number, and the round arrow next to speed and flow resets them to 100%.
 
@@ -132,10 +137,11 @@ Four buttons: **TEMP.**, **MOTION**, **FILAMENT**, **FILES**.
 - **TEMP.** – a table like in Mainsail: nozzle, bed, HOST and MCU (state with heating power, current temperature and editable target), editable quick-heat presets (PLA, PETG, ABS, TPU) and a temperature chart. Limits: nozzle 300°C, bed 120°C.
 - **MOTION** – a round control wheel for the X/Y axes with a HOME button in the middle, small Z+/Z− buttons, a camera with its own switch and the **Z offset** adjustment at the bottom.
 - **FILAMENT** – loading and unloading filament: choose direction, length, speed and temperature (a field with the current value and PLA / PETG / ABS / TPU buttons, editable with a long press). The app does not let you move filament with a cold nozzle. The **Quick retract** button (parameters editable with a long press) works without confirmation, also while paused, but not while printing.
-- **FILES** – G-code files and print history with search and the ability to start a print again.
+- **FILES** – G-code files with model thumbnails and print history with search and the ability to start a print again.
+- **MACROS** (button on the printer card, next to the light) – a camera preview with its own switch and buttons for the Klipper macros you choose. "Choose macros" opens a list of all the printer's macros with search; the selection is remembered per printer. Macros starting with `_` are hidden. By default the app asks for confirmation before running one (this can be switched off in the selection window).
 
 #### Menu ⋮
-Printer console, Mainsail inside the app, camera preview switches, printer list, **Updates**, **Language** and EXIT.
+Printer console (recent commands as buttons; a long press removes one from the list), the printer's web interface (Mainsail or Fluidd, inside the app), printer list, **Updates**, **Language** and EXIT.
 
 #### Language
 The app is available in Polish and English. By default it uses the phone language (Polish or English), and you can choose the language manually in menu ⋮ → "Język / Language". Messages coming from the printer and Klipper stay in their original language.
@@ -176,7 +182,7 @@ Messages sent before the app started listening to the printer are not shown.
 #### Updates from GitHub
 The app checks the releases of a given public repository: at startup (at most once every 12 hours) and on demand from menu ⋮ → Updates. After you choose "Update" it downloads the APK and opens the Android installer. Android always asks you to confirm the installation, and the first time you also need to allow the app to install from this source once.
 
-Enter the repository in Updates → "Change repository" as `username/name` (the address of this repository on GitHub: `xxsxx76/X4Remote`).
+The app comes preset with this repository (`xxsxx76/X4Remote`), so there is nothing to enter. You can change it in menu ⋮ → Updates → "Change repository" (format `username/name`).
 
 ### Installation
 1. Download the `.apk` file from the latest release (the **Releases** section on the right side of this repository).
@@ -187,7 +193,7 @@ The source code is not published; this repository contains only the finished app
 
 ### Requirements
 - Android 8.0 (API 26) or newer.
-- Printers running Klipper, Moonraker and Mainsail.
+- Printers running Klipper and Moonraker (web interface: Mainsail or Fluidd).
 - For remote use: Tailscale installed and signed in on the phone, printers on the same Tailscale network.
 - Moonraker must accept commands from the phone (`trusted_clients` in `moonraker.conf`).
 - Light control and some other functions depend on macros in the printer configuration (e.g. `GANTRY_LIGHT_ON/OFF/SWITCH`).
