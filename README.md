@@ -21,9 +21,9 @@ Aplikacja na Androida do podglądu i obsługi drukarek 3D z Klipperem (Moonraker
 Każda drukarka ma swoją kartę wybieraną zakładkami u góry (są też zakładki wszystkich drukarek i wszystkich kamer). Wszystko przełącza się przyciskami, bez przesuwania palcem. Aplikacja otwiera się na ostatnio wybranej zakładce. Drukarki online są na górze, offline pokazują tylko nazwę i status. Każda drukarka ma własny **kolor** (zakładka, pasek na karcie), który ustawiasz w Liście drukarek, dotykając lub przytrzymując kolorowe kółko. Karta zawiera:
 - stan: drukuje, pauza, zakończony, anulowany, błąd Klippera, bezczynny, offline,
 - **PAUZA / WZNÓW** i **STOP** (z potwierdzeniem) nad kamerą oraz mały czerwony przycisk **wyłączenia awaryjnego** (ośmiokąt z wykrzyknikiem, z potwierdzeniem),
-- podgląd kamery na żywo (dotknięcie otwiera pełny ekran) z przyciskiem **📷 Kamera**, który włącza i wyłącza podgląd osobno dla każdej drukarki,
+- podgląd kamery na żywo (dotknięcie otwiera pełny ekran) z przyciskiem **Kamera**, który włącza i wyłącza podgląd osobno dla każdej drukarki,
 - przycisk **Światło** (przełącza światło makrem `GANTRY_LIGHT_SWITCH`; gdy go nie ma, a są `GANTRY_LIGHT_ON/OFF`, pyta, czy włączyć czy wyłączyć) i przycisk **MAKRA**,
-- w drugim rzędzie przycisk **MAKRA** i, podczas druku pliku z etykietami obiektów, **🚫 Pomiń obiekt** (patrz [Pomijanie obiektów](#pomijanie-obiektów)),
+- w drugim rzędzie przycisk **MAKRA** i, podczas druku pliku z etykietami obiektów, **Pomiń obiekt** (patrz [Pomijanie obiektów](#pomijanie-obiektów)),
 - nazwę pliku, procent i pasek postępu (jak „File position (relative)” w Mainsail),
 - **numer warstwy** („Warstwa: 57/230”): z danych slicera, a gdy ich nie ma, wyliczony z metadanych pliku i aktualnej wysokości Z,
 - pozostały czas i godzinę zakończenia („Pozostało: 2h 10min · koniec ok. 22:40”),
@@ -42,7 +42,7 @@ Cztery przyciski: **TEMP.**, **RUCH**, **FILAMENT**, **PLIKI**.
 - **MAKRA** (przycisk na karcie drukarki) – podgląd kamery z własnym przełącznikiem i przyciski wybranych makr Klippera. „Wybierz makra” otwiera listę z wyszukiwarką; wybór zapamiętuje się osobno dla każdej drukarki. Przełączniki pozwalają pokazać **makra**, **makra ukryte** (zaczynające się od `_`) i **polecenia Klippera**. Przed uruchomieniem aplikacja domyślnie pyta o potwierdzenie (można to wyłączyć w oknie wyboru, polecenia Klippera zawsze pytają).
 
 #### Pomijanie obiektów
-Podczas druku kilku obiektów naraz można pominąć jeden z nich (np. gdy się odkleił). Przycisk **🚫 Pomiń obiekt** na karcie drukarki pojawia się tylko wtedy, gdy plik ma etykiety obiektów. Ekran pokazuje rysunek stołu z ponumerowanymi zarysami obiektów (zielony: drukowany teraz, żółty: wybrany, szary z krzyżykiem: pominięty) oraz listę nazw z tymi samymi numerami. Dotknij obiektu na rysunku lub liście, a potem **POMIŃ WYBRANY OBIEKT** i potwierdź. Pominięcia nie da się cofnąć w trakcie wydruku. Wymaga sekcji `[exclude_object]` w `printer.cfg` i opcji „Label objects” w slicerze.
+Podczas druku kilku obiektów naraz można pominąć jeden z nich (np. gdy się odkleił). Przycisk **Pomiń obiekt** na karcie drukarki pojawia się tylko wtedy, gdy plik ma etykiety obiektów. Ekran pokazuje rysunek stołu z ponumerowanymi zarysami obiektów (zielony: drukowany teraz, żółty: wybrany, szary z krzyżykiem: pominięty) oraz listę nazw z tymi samymi numerami. Dotknij obiektu na rysunku lub liście, żeby go zaznaczyć (lista sama się przewija), a czerwony przycisk **✕** przy nazwie pomija go po potwierdzeniu. Pominięcia nie da się cofnąć w trakcie wydruku. Wymaga sekcji `[exclude_object]` w `printer.cfg` i opcji „Label objects” w slicerze.
 
 #### Druk wielokolorowy
 Na karcie **FILAMENT**, nad ustawianiem długości, są dwa przyciski trybu: **JEDNOKOLOROWY** i **MULTIKOLOR** (aktywny jest podświetlony). Pojawiają się tylko przy drukarkach, które mają makra kolorów (patrz [Makra](#makra-i-konfiguracja-drukarki)).
@@ -323,9 +323,9 @@ Android app for monitoring and controlling 3D printers running Klipper (Moonrake
 Each printer has its own card, selected with the tabs at the top (there are also tabs for all printers and for all cameras). Everything is switched with buttons; there is no swiping between screens. The app opens on the last selected tab. Online printers are listed first, offline ones show only their name and status. Each printer has its own **color** (tab, bar on the card), which you set in the Printer list by tapping or long-pressing the colored dot. A card contains:
 - state: printing, paused, complete, cancelled, Klipper error, idle, offline,
 - **PAUSE / RESUME** and **STOP** (with confirmation) above the camera, plus a small red **emergency stop** button (an octagon with an exclamation mark, with confirmation),
-- a live camera view (tap to open full screen) with a **📷 Camera** button that switches the preview on and off for each printer separately,
+- a live camera view (tap to open full screen) with a **Camera** button that switches the preview on and off for each printer separately,
 - a **Light** button (toggles the light with the `GANTRY_LIGHT_SWITCH` macro; if it is missing but `GANTRY_LIGHT_ON/OFF` exist, it asks whether to turn it on or off) and a **MACROS** button,
-- in the second row a **MACROS** button and, while printing a file with object labels, **🚫 Skip object** (see [Skipping objects](#skipping-objects)),
+- in the second row a **MACROS** button and, while printing a file with object labels, **Skip object** (see [Skipping objects](#skipping-objects)),
 - file name, percentage and a progress bar (like "File position (relative)" in Mainsail),
 - the **layer number** ("Layer: 57/230"): taken from the slicer data, or, when it is missing, calculated from the file metadata and the current Z height,
 - the remaining time and the finish time ("Remaining: 2h 10min · ends ~22:40"),
@@ -344,7 +344,7 @@ Four buttons: **TEMP.**, **MOTION**, **FILAMENT**, **FILES**.
 - **MACROS** (button on the printer card) – a camera preview with its own switch and buttons for the Klipper macros you choose. "Choose macros" opens a list with search; the selection is remembered per printer. Switches let you show **macros**, **hidden macros** (starting with `_`) and **Klipper commands**. By default the app asks for confirmation before running one (this can be switched off in the selection window; Klipper commands always ask).
 
 #### Skipping objects
-When printing several objects at once you can skip one (e.g. when it came loose). The **🚫 Skip object** button on the printer card appears only when the file has object labels. The screen shows a drawing of the bed with numbered object outlines (green: printing now, yellow: selected, gray with a cross: skipped) and a list of names with the same numbers. Tap an object on the drawing or in the list, then **SKIP SELECTED OBJECT** and confirm. A skip cannot be undone during the print. Requires an `[exclude_object]` section in `printer.cfg` and "Label objects" enabled in the slicer.
+When printing several objects at once you can skip one (e.g. when it came loose). The **Skip object** button on the printer card appears only when the file has object labels. The screen shows a drawing of the bed with numbered object outlines (green: printing now, yellow: selected, gray with a cross: skipped) and a list of names with the same numbers. Tap an object on the drawing or in the list to select it (the list scrolls by itself), and the red **✕** button next to its name skips it after confirmation. A skip cannot be undone during the print. Requires an `[exclude_object]` section in `printer.cfg` and "Label objects" enabled in the slicer.
 
 #### Multicolor printing
 On the **FILAMENT** card, above the length setting, there are two mode buttons: **SINGLE COLOR** and **MULTICOLOR** (the active one is highlighted). They appear only on printers that have the color macros (see [Macros](#macros-and-printer-configuration)).
